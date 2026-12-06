@@ -1,0 +1,32 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Environnements virtuels ---
+.venv/
+venv/
+env/
+.env
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# --- Fichiers générés par nbconvert (à retirer si tu veux les versionner) ---
+*.tex
+*_files/
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# --- Éditeurs ---
+.vscode/
+.idea/
+
+# --- Système ---
+.DS_Store
+Thumbs.db
