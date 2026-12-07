@@ -11,15 +11,15 @@
 
 La longueur d'onde est calculée avec :
 
-$$\lambda = \frac{a \, x}{m \, L}$$
+$$\lambda = \frac{a}{m}\frac{x}{L}$$
 
-où `a` est l'interfente, `x` la position de la frange de mode `m` et `L` la distance fentes-écran.
+où $a$ est l'interfente, $x$ la position de la frange de mode $m$ et $L$ la distance fentes-écran.
 
 Les incertitudes sont combinées en quadrature :
 
-$$u_C = \sqrt{u_A^2 + u_B^2}, \qquad U = k \, u_C \quad (k = 2)$$
+$$u_C = \sqrt{u_A^2 + u_B^2}, \qquad U_C = k u_C \quad (k = 2)$$
 
-avec `u_A` l'incertitude de répétabilité et `u_B` les contributions de `a`, de la lecture de `x` et de `L`.
+avec $u_A$ l'incertitude de répétabilité et $u_B$ les contributions de $a$, de la lecture de $x$ et de $L$.
 
 ## Utilisation
 
