@@ -2,10 +2,10 @@
 
 ## Contenu
 
-| Fichier        | Description                                                                             |
-| -------------- | --------------------------------------------------------------------------------------- |
-| `calcul.ipynb` | Notebook complet : données, calculs, budget d'incertitude et graphes (sorties incluses) |
-| `calcul.py`    | Même code en script Python                                                              |
+| Fichier        | Description                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| `calcul.ipynb` | Notebook complet : données, calculs, histogramme d'incertitude et graphes (sorties incluses) |
+| `calcul.py`    | Même code en script Python                                                                   |
 
 ## Méthode
 
