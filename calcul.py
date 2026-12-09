@@ -1,4 +1,3 @@
-
 # %%
 import numpy as np
 
@@ -40,6 +39,7 @@ mean_lambda_C = np.mean(lambda_C, axis=1)
 print("\nLongueurs d'onde moyennes pour A :\n", mean_lambda_A)
 print("\nLongueurs d'onde moyennes pour B :\n", mean_lambda_B)
 print("\nLongueurs d'onde moyennes pour C :\n", mean_lambda_C)
+
 # %%
 ############################################
 #           Incertitude type A
@@ -112,7 +112,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 SAVE = False
-OUT_DIR = "../img"
+OUT_DIR = "figures"
 
 
 # ---------- Incertitude de type B, par source (en nm) ----------
@@ -236,3 +236,72 @@ trace_resultats({
     "C": (lambda_C, C, a[2])
 }, lam_ref=lam_ref)
 
+# %%
+##################################################
+#     FIGURE D'INTERFÉRENCE (franges + diffraction)
+##################################################
+from matplotlib.colors import LinearSegmentedColormap
+
+
+def trace_young(lam, a_fentes, b_fente, L_ecran, xlim_mm=50, nom_fichier=None):
+    """
+    Trace les franges de Young dans la tache de diffraction.
+    Toutes les grandeurs sont en mètres.
+    """
+    x = np.linspace(-0.1, 0.1, 4000)   # position sur l'écran (m)
+
+    # interférence : cos^2(pi a x / lam L)  -> franges
+    # diffraction  : sinc^2(pi b x / lam L) -> enveloppe (np.sinc(u) = sin(pi u)/(pi u))
+    interf = np.cos(np.pi * a_fentes * x / (lam * L_ecran)) ** 2
+    diffr = np.sinc(b_fente * x / (lam * L_ecran)) ** 2
+    I = interf * diffr
+
+    i_fr = lam * L_ecran / a_fentes              # interfrange
+    larg_tache = 2 * lam * L_ecran / b_fente     # largeur de la tache centrale
+    N = larg_tache / i_fr                        # ~ nombre de franges dans la tache
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7), sharex=True,
+                                   gridspec_kw={"height_ratios": [1, 2]})
+
+    # ---------- Image de l'écran ----------
+    cmap_white_red = LinearSegmentedColormap.from_list("white_red", ["white", "red"])
+    y = np.linspace(-1, 1, 200)[:, None]     # hauteur (u.a.)
+    sigma = 0.40                              # taille verticale du faisceau
+    ecran = I[None, :] * np.exp(-(y / sigma) ** 2)
+    ax1.imshow(ecran, extent=[x[0] * 1e3, x[-1] * 1e3, 0, 1], cmap=cmap_white_red,
+               aspect="auto", vmin=0, vmax=1)
+    ax1.set_yticks([])
+    ax1.set_title("Aspect de l'écran : franges d'interférence dans la tache de diffraction")
+
+    # ---------- Profil d'intensité ----------
+    ax2.plot(x * 1e3, I, color="C3", label="intensité : $I(x)$")
+    ax2.plot(x * 1e3, diffr, "--", color="C0",
+             label="enveloppe de diffraction : \n"
+                   r"$\left(\frac{\sin\beta}{\beta}\right)^2$, "
+                   r"avec $\beta = \frac{\pi b x}{\lambda L}$")
+    ax2.fill_between(x * 1e3, I, color="C3", alpha=0.15)
+    ax2.set_xlabel("x (mm)")
+    ax2.set_ylabel("$I/I_0$")
+    ax2.grid(alpha=0.3)
+    ax2.legend(loc="upper right", fontsize=12)
+
+    # annotation de l'interfrange
+    ax2.annotate("", xy=(i_fr * 1e3, 1.05), xytext=(0, 1.05),
+                 arrowprops=dict(arrowstyle="<->"))
+    ax2.text(i_fr * 1e3 / 2, 1.08, f"i = {i_fr*1e3:.1f} mm", ha="center")
+    ax2.set_ylim(0, 1.2)
+    ax2.set_xlim(-xlim_mm, xlim_mm)
+
+    fig.suptitle(f"Fentes de Young : a = {a_fentes*1e6:.0f} µm, b = {b_fente*1e6:.0f} µm, "
+                 f"λ = {lam*1e9:.1f} nm, L = {L_ecran:.2f} m  (≈ {N:.0f} franges dans la tache)")
+    fig.tight_layout()
+    if SAVE and nom_fichier:
+        fig.savefig(f"{OUT_DIR}/{nom_fichier}.svg")
+    plt.show()
+
+# %%
+# ---------- Appel :
+b_fente = 100e-6   # largeur de fente (m) : 100 µm estimer à partir du nombre de
+                   # franges visibles dans la tache de diffraction lors de l'expérience
+trace_young(lam=632.8e-9, a_fentes=a[0]*1e-3, b_fente=b_fente, L_ecran=L*1e-3,
+            nom_fichier="franges_A")

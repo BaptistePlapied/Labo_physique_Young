@@ -37,6 +37,7 @@ Les graphes produits :
 - Contributions de chaque source à l'incertitude (en nm)
 - Part de chaque source dans la variance (en %)
 - Longueurs d'onde mesurées avec leurs incertitudes élargies
+- Franges de Young dans la tache de diffraction
 
 ## Auteur
 
